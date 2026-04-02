@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golf Clarity | Play Better. Give Bigger.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="landing-body">
+  <div class="ambient-bg"></div>
+  <header class="site-header">
+    <a class="logo" href="/">Golf Clarity</a>
+    <nav>
+      <a href="#how">How It Works</a>
+      <a href="#charity">Charities</a>
+      <a href="/app.html" class="btn btn-small">Subscribe</a>
+    </nav>
+  </header>
+
+  <main class="landing">
+    <section class="hero reveal">
+      <p class="eyebrow">Golf + Charity + Monthly Rewards</p>
+      <h1>Track Your Last 5 Scores.<br>Fund Real Causes.<br>Win Every Month.</h1>
+      <p class="hero-copy">A subscription platform where your game powers verified charity impact and monthly draw prizes.</p>
+      <div class="hero-cta">
+        <a href="/app.html" class="btn">Start Subscription</a>
+        <a href="#how" class="ghost-btn">Explore Mechanics</a>
+      </div>
+      <div class="hero-stats">
+        <article>
+          <h3>40%</h3>
+          <p>5-match jackpot tier</p>
+        </article>
+        <article>
+          <h3>35%</h3>
+          <p>4-match winner pool</p>
+        </article>
+        <article>
+          <h3>25%</h3>
+          <p>3-match winner pool</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="panel reveal">
+      <h2>How The Monthly Loop Works</h2>
+      <div class="steps">
+        <article>
+          <span>01</span>
+          <h3>Subscribe</h3>
+          <p>Choose monthly or yearly and lock your participation.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Enter 5 Scores</h3>
+          <p>Stableford inputs only. New score auto-replaces the oldest entry.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Support Charity</h3>
+          <p>Select your charity at signup and increase contribution anytime.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Join Draw</h3>
+          <p>Every active subscriber enters monthly rewards automatically.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="charity" class="panel reveal">
+      <h2>Charity-First Platform Design</h2>
+      <p>This product leads with social impact and transparent contributions, not golf cliches. Every payout and verification is auditable from the dashboard.</p>
+      <a href="/app.html" class="btn btn-wide">Open User & Admin Panel</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Digital Heroes sample implementation · Golf Charity Subscription Platform</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>

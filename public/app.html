@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golf Clarity App Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="app-body">
+  <div class="ambient-bg"></div>
+  <header class="site-header app-header">
+    <a class="logo" href="/">Golf Clarity</a>
+    <nav>
+      <a href="/">Home</a>
+      <button id="logoutBtn" class="btn btn-small hidden">Logout</button>
+    </nav>
+  </header>
+
+  <main class="app-wrap">
+    <section id="authSection" class="auth-grid reveal visible">
+      <article class="auth-card">
+        <h2>Login</h2>
+        <form id="loginForm" class="stack-form">
+          <label>Email <input type="email" name="email" required></label>
+          <label>Password <input type="password" name="password" required></label>
+          <button class="btn" type="submit">Sign In</button>
+        </form>
+      </article>
+
+      <article class="auth-card">
+        <h2>Signup</h2>
+        <form id="registerForm" class="stack-form">
+          <label>Name <input type="text" name="name" required></label>
+          <label>Email <input type="email" name="email" required></label>
+          <label>Password <input type="password" name="password" minlength="6" required></label>
+          <label>Choose Charity
+            <select name="charityId" id="registerCharitySelect"></select>
+          </label>
+          <label>Charity %
+            <input type="number" name="charityPercentage" min="10" max="100" value="10" required>
+          </label>
+          <button class="btn" type="submit">Create Account</button>
+        </form>
+      </article>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <div class="dashboard-intro">
+        <p class="eyebrow">Dashboard</p>
+        <h1 id="welcomeHeading">Welcome</h1>
+        <p id="roleBadge" class="badge"></p>
+      </div>
+
+      <div id="subscriberPanel" class="hidden">
+        <div class="grid-two">
+          <article class="panel-card">
+            <h3>Subscription</h3>
+            <p id="subStatus">Status: -</p>
+            <p id="subPlan">Plan: -</p>
+            <p id="subRenewal">Renewal: -</p>
+            <div class="btn-row">
+              <button class="btn btn-small" data-plan="monthly">Subscribe Monthly</button>
+              <button class="btn btn-small" data-plan="yearly">Subscribe Yearly</button>
+              <button class="ghost-btn btn-small" id="cancelSubscriptionBtn">Cancel</button>
+            </div>
+          </article>
+
+          <article class="panel-card">
+            <h3>Charity Selection</h3>
+            <form id="charityPreferenceForm" class="stack-form">
+              <label>Selected Charity
+                <select name="charityId" id="charitySelect"></select>
+              </label>
+              <label>Contribution %
+                <input name="charityPercentage" type="number" min="10" max="100" required>
+              </label>
+              <button class="btn btn-small" type="submit">Update Preference</button>
+            </form>
+          </article>
+        </div>
+
+        <div class="grid-two">
+          <article class="panel-card">
+            <h3>Last 5 Scores</h3>
+            <form id="scoreForm" class="stack-form compact">
+              <label>Score (1-45)
+                <input name="score" type="number" min="1" max="45" required>
+              </label>
+              <label>Date
+                <input name="datePlayed" type="date" required>
+              </label>
+              <button class="btn btn-small" type="submit">Add Score</button>
+            </form>
+            <div id="scoresList" class="list"></div>
+          </article>
+
+          <article class="panel-card">
+            <h3>Participation & Winnings</h3>
+            <p id="drawEntrySummary">Draws Entered: -</p>
+            <p id="upcomingSummary">Upcoming Draws: -</p>
+            <p id="totalWonSummary">Total Won: -</p>
+            <div id="winningsList" class="list"></div>
+          </article>
+        </div>
+
+        <article class="panel-card">
+          <h3>Draw History</h3>
+          <div id="drawsList" class="list"></div>
+        </article>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <div class="grid-two">
+          <article class="panel-card">
+            <h3>Draw Controls</h3>
+            <form id="drawModeForm" class="stack-form compact">
+              <label>Draw Mode
+                <select name="drawMode" id="drawModeSelect">
+                  <option value="random">Random</option>
+                  <option value="algorithmic">Algorithmic</option>
+                </select>
+              </label>
+              <label>Month (YYYY-MM)
+                <input name="month" placeholder="2026-03" required>
+              </label>
+              <div class="btn-row">
+                <button class="btn btn-small" type="button" id="simulateDrawBtn">Run Simulation</button>
+                <button class="btn btn-small" type="button" id="publishDrawBtn">Publish Draw</button>
+              </div>
+              <button class="ghost-btn btn-small" type="submit">Save Draw Mode</button>
+            </form>
+            <div id="drawRunOutput" class="list"></div>
+          </article>
+
+          <article class="panel-card">
+            <h3>Quick Analytics</h3>
+            <div id="reportOverview" class="list"></div>
+          </article>
+        </div>
+
+        <div class="grid-two">
+          <article class="panel-card">
+            <h3>Users</h3>
+            <div id="usersList" class="list"></div>
+          </article>
+
+          <article class="panel-card">
+            <h3>Winners Verification</h3>
+            <div id="adminWinnersList" class="list"></div>
+          </article>
+        </div>
+
+        <article class="panel-card">
+          <h3>Charity Management</h3>
+          <form id="adminCharityForm" class="stack-form compact">
+            <label>Name <input name="name" required></label>
+            <label>Description <textarea name="description" rows="2" required></textarea></label>
+            <label>Image URL <input name="imageUrl"></label>
+            <label>Upcoming Events <input name="upcomingEvents"></label>
+            <label>Country <input name="country" value="India"></label>
+            <label>Status
+              <select name="status">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="isFeatured"> Featured Charity
+            </label>
+            <button class="btn btn-small" type="submit">Add Charity</button>
+          </form>
+          <div id="adminCharitiesList" class="list"></div>
+        </article>
+      </div>
+    </section>
+
+    <p id="toast" class="toast hidden"></p>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

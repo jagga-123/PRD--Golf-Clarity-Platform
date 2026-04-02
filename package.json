@@ -1,0 +1,29 @@
+{
+  "name": "golf-charity-subscription-platform",
+  "version": "1.0.0",
+  "description": "Golf charity subscription platform PRD implementation sample",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "seed": "node src/seed.js"
+  },
+  "keywords": [
+    "golf",
+    "charity",
+    "subscription",
+    "draw"
+  ],
+  "author": "Digital Heroes Selection Sample",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "cors": "^2.8.5",
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "nanoid": "^5.1.5"
+  }
+}
